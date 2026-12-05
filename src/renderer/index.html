@@ -1,0 +1,375 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Venom</title>
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <aside class="sidebar">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 32 32" fill="none">
+          <path d="M8 23.5V8.5h4.2l7.6 9.1V8.5H24v15h-4.1l-7.7-9.2v9.2H8Z" fill="currentColor"/>
+        </svg>
+      </span>
+      <span class="brand-copy"><strong>Venom</strong></span>
+    </div>
+
+    <button type="button" class="secondary-button sidebar-search" id="open-quick-search" aria-label="Rechercher dans Venom" title="Rechercher dans Venom · Ctrl + K">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="5.5"/><path d="m15 15 4 4"/></svg>
+      <span>Rechercher</span><kbd>Ctrl K</kbd>
+    </button>
+
+    <nav aria-label="Navigation principale">
+      <button class="nav-button nav-button-primary active" data-view="chat" title="Chat IA" aria-current="page">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11.5a7.5 7.5 0 0 1-7.5 7.5H5l1.8-3.1A7.5 7.5 0 1 1 20 11.5Z"/><path d="M8.5 11.5h7M8.5 14.5h4"/></svg>
+        <span>Chat IA</span>
+      </button>
+
+      <div class="sidebar-section-label" data-work-only>ESPACE DE TRAVAIL</div>
+      <button class="nav-button" data-work-only data-view="planning" title="Planning">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 10h18m-14 5h4m2 0h4"/></svg>
+        <span>Planning</span>
+      </button>
+      <button class="nav-button" data-work-only data-view="missions" title="Missions">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v2M3 12c5 3 13 3 18 0m-9 1v3"/></svg>
+        <span>Missions</span>
+      </button>
+      <button class="nav-button" data-work-only data-view="commands" title="Commandes">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 7-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/></svg>
+        <span>Commandes</span>
+      </button>
+    </nav>
+
+    <div class="sidebar-spacer"></div>
+
+    <nav aria-label="Autres outils et réglages" class="sidebar-nav-bottom">
+      <button class="nav-button" data-view="launcher" title="Lanceur">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="6" height="6" rx="1.5"/><rect x="14" y="4" width="6" height="6" rx="1.5"/><rect x="4" y="14" width="6" height="6" rx="1.5"/><rect x="14" y="14" width="6" height="6" rx="1.5"/></svg>
+        <span>Lanceur</span>
+      </button>
+      <button class="nav-button" data-view="profiles" title="Profils">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 20a7 7 0 0 1 14 0M19 5v4M17 7h4"/></svg>
+        <span>Profils</span>
+      </button>
+      <button class="nav-button" data-view="settings" title="Réglages">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7Z"/><path d="m19.4 15 .1.1a1.8 1.8 0 0 1-2.5 2.5l-.1-.1a1.8 1.8 0 0 0-3 .9v.2a1.8 1.8 0 0 1-3.6 0v-.2a1.8 1.8 0 0 0-3-.9l-.1.1a1.8 1.8 0 1 1-2.5-2.5l.1-.1a1.8 1.8 0 0 0-.9-3h-.2a1.8 1.8 0 0 1 0-3.6h.2a1.8 1.8 0 0 0 .9-3l-.1-.1a1.8 1.8 0 1 1 2.5-2.5l.1.1a1.8 1.8 0 0 0 3-.9v-.2a1.8 1.8 0 0 1 3.6 0v.2a1.8 1.8 0 0 0 3 .9l.1-.1a1.8 1.8 0 1 1 2.5 2.5l-.1.1a1.8 1.8 0 0 0 .9 3h.2a1.8 1.8 0 0 1 0 3.6h-.2a1.8 1.8 0 0 0-.9 3Z"/></svg>
+        <span>Réglages</span>
+      </button>
+    </nav>
+  </aside>
+
+  <main class="app-main">
+    <div class="mode-background" data-theme="travail" aria-hidden="true"></div>
+    <div class="mode-background" data-theme="bureau" aria-hidden="true" hidden></div>
+    <section id="chat" class="view active chat-empty">
+      <header class="page-header">
+        <div><h1>Chat IA</h1></div>
+        <label class="mode-control">Mode
+          <select id="venom-mode" aria-label="Mode de Venom">
+            <option value="travail">Travail</option>
+            <option value="bureau">Bureau</option>
+          </select>
+        </label>
+        <span id="mode-status" class="mode-status" role="status"></span>
+        <div class="voice-session-controls">
+          <button type="button" class="secondary-button" id="voice-toggle" aria-pressed="false" title="Ctrl + Maj + Espace">Mode vocal</button>
+          <p id="voice-status" class="form-hint" role="status"></p>
+        </div>
+        <div id="chat-project" class="chat-project" hidden>
+          <span id="chat-project-name"></span>
+          <button type="button" class="secondary-button" id="clear-chat-project">Quitter le projet</button>
+        </div>
+      </header>
+      <div class="chat-stage">
+        <aside class="chat-agenda" id="chat-agenda" aria-labelledby="chat-agenda-title" hidden>
+          <div class="chat-agenda-header">
+            <h2 id="chat-agenda-title">Planning</h2>
+            <button type="button" class="secondary-button" id="close-chat-agenda" aria-label="Fermer le planning">×</button>
+          </div>
+          <div id="chat-agenda-content" class="chat-agenda-content"></div>
+        </aside>
+        <aside class="chat-side" aria-label="Activité de Venom">
+          <div class="chat-visualizer">
+            <div id="assistant-orb-center" class="assistant-orb" data-state="ready" aria-hidden="true">
+              <canvas id="assistant-orb-canvas" class="assistant-orb-canvas"></canvas>
+              <span class="orb-fallback orb-fallback-outer"></span>
+              <span class="orb-fallback orb-fallback-sweep"></span>
+              <span class="orb-fallback orb-fallback-inner"></span>
+              <span class="orb-fallback orb-fallback-gyro"></span>
+              <span class="orb-fallback orb-fallback-gyro orb-fallback-gyro-cross"></span>
+              <span class="orb-thinking-scan"></span>
+              <span class="orb-activity-arc" aria-hidden="true"></span>
+              <span class="orb-completion-pulse" aria-hidden="true"></span>
+              <span class="orb-mode-ring" aria-hidden="true"></span>
+              <span class="orb-phase-signal"><i></i><i></i><i></i></span>
+            </div>
+            <span id="assistant-presence-label" class="assistant-presence-label welcome-status-label" role="status" aria-live="polite">PRÊT</span>
+          </div>
+          <div class="chat-shortcuts" data-work-only aria-label="Raccourcis du chat">
+            <section class="work-overview" aria-labelledby="work-overview-title">
+              <h2 id="work-overview-title">Planning du jour</h2>
+              <div id="work-today" aria-live="polite"></div>
+            </section>
+            <h2>Accès rapides</h2>
+            <button type="button" class="secondary-button" data-prompt="Qu’est-ce que j’ai prévu aujourd’hui ?">Planning du jour</button>
+            <button type="button" class="secondary-button" data-prompt="Quel est mon planning pour demain ?">Planning de demain</button>
+            <button type="button" class="secondary-button" data-chat-draft="Résume mes cinq derniers e-mails.">Mes cinq derniers mails</button>
+            <button type="button" class="secondary-button" data-chat-draft="Quelles commandes ai-je enregistrées ?">Mes commandes</button>
+          </div>
+        </aside>
+        <div id="messages" class="messages">
+          <div id="chat-welcome" class="chat-welcome">
+            <h2 data-work-only>Que veux-tu faire ?</h2>
+            <div class="prompt-suggestions" data-work-only>
+              <button type="button" class="prompt-suggestion" data-open-view="missions">Mes missions</button>
+              <button type="button" class="prompt-suggestion" data-prompt="Qu’est-ce que j’ai prévu aujourd’hui ?"><span class="suggestion-copy"><strong>Voir mon planning du jour</strong></span></button>
+              <button type="button" class="prompt-suggestion" data-prompt="Quelles commandes ai-je enregistrées ?"><span class="suggestion-copy"><strong>Voir mes commandes enregistrées</strong></span></button>
+              <button type="button" class="prompt-suggestion" data-prompt="Résume mes cinq derniers e-mails."><span class="suggestion-copy"><strong>Résumer mes cinq derniers mails</strong></span></button>
+            </div>
+            <div class="personal-home" data-personal-only>
+              <h2>Que veux-tu faire ?</h2>
+              <div class="personal-shortcuts">
+                <button type="button" class="secondary-button" data-personal-url="https://open.spotify.com/">Spotify ↗</button>
+                <button type="button" class="secondary-button" data-personal-url="https://www.youtube.com/">YouTube ↗</button>
+                <button type="button" class="secondary-button" data-open-view="launcher">Mes applis</button>
+              </div>
+              <p id="personal-launch-status" role="status"></p>
+            </div>
+          </div>
+        </div>
+        <form id="chat-form" class="composer">
+          <div class="composer-input-wrap">
+            <input id="chat-input" aria-label="Ta question" autocomplete="off" placeholder="Pose une question à Venom…" />
+          </div>
+          <button type="submit"><span>Envoyer</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+          <button id="stop-chat" type="button" class="secondary-button" hidden>Arrêter</button>
+          <span class="composer-hint">Entrée pour envoyer · Ton assistant peut se tromper, vérifie les infos importantes.</span>
+        </form>
+      </div>
+    </section>
+
+    <section id="planning" class="view">
+      <header class="page-header"><div><h1>Planning</h1></div></header>
+      <div class="planning-area">
+        <div class="planning-toolbar planning-overview">
+          <h2 id="planning-range"></h2>
+          <div class="planning-week-controls">
+            <button type="button" class="secondary-button" id="planning-prev" aria-label="Semaine précédente">←</button>
+            <button type="button" class="secondary-button" id="planning-today">Aujourd’hui</button>
+            <button type="button" class="secondary-button" id="planning-next" aria-label="Semaine suivante">→</button>
+          </div>
+          <input type="date" id="planning-date" aria-label="Aller à une date" required>
+        </div>
+        <div class="planning-toolbar planning-selection">
+          <p id="planning-day"></p>
+          <button type="button" id="planning-add">+ Ajouter une entrée</button>
+        </div>
+        <p id="planning-status" class="form-hint" role="status"></p>
+        <div class="planning-content">
+          <div class="planning-viewport" tabindex="0" aria-label="Grille de la semaine">
+            <div id="planning-week" class="planning-week"></div>
+          </div>
+          <aside id="planning-panel" class="planning-panel" aria-labelledby="planning-editor-title" hidden>
+            <header class="planning-panel-header">
+              <h2 id="planning-editor-title" tabindex="-1"></h2>
+              <button type="button" class="secondary-button" id="planning-close" aria-label="Fermer les détails">×</button>
+            </header>
+            <div id="planning-summary" class="planning-summary" hidden>
+              <p id="planning-time-summary"></p>
+              <p id="planning-mission-summary"></p>
+              <p id="planning-notes-summary"></p>
+              <button type="button" class="secondary-button" id="planning-edit">Modifier</button>
+            </div>
+            <form id="planning-form" class="mission-form" hidden>
+              <label>Titre<input id="planning-title" maxlength="120" required></label>
+            <label>Date<input type="date" id="planning-entry-date" required></label>
+              <div class="mission-fields">
+                <label>Début (facultatif)<input type="time" id="planning-start"></label>
+                <label>Fin (facultatif)<input type="time" id="planning-end"></label>
+              </div>
+              <label>Détails (facultatif)<textarea id="planning-details" rows="5" maxlength="5000"></textarea></label>
+              <label>Mission associée (facultatif)<select id="planning-mission"><option value="">Aucune mission</option></select></label>
+              <div class="mission-form-actions">
+                <button type="submit">Enregistrer</button>
+                <button type="button" class="secondary-button" id="planning-cancel">Annuler</button>
+                <button type="button" class="secondary-button" id="planning-delete" hidden>Supprimer</button>
+              </div>
+            </form>
+            <div class="planning-panel-actions">
+              <button type="button" class="secondary-button" id="planning-open-mission" hidden>Ouvrir la fiche</button>
+              <button type="button" class="secondary-button" id="planning-launch-mission" hidden>Lancer la mission</button>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section id="missions" class="view">
+      <header class="page-header">
+        <div><h1>Missions</h1><p class="page-description">Retrouve les dossiers, les liens et les applications de chaque client.</p></div>
+      </header>
+      <div class="missions-area">
+        <div class="missions-toolbar">
+          <button type="button" id="new-mission" disabled>Nouvelle mission</button>
+          <p id="missions-status" class="form-hint" role="status"></p>
+        </div>
+        <form id="mission-form" class="mission-form" hidden>
+          <h2 id="mission-editor-title">Nouvelle mission</h2>
+          <div class="mission-fields">
+            <label>Nom de la mission<input id="mission-name" required maxlength="100" placeholder="Site Atelier"></label>
+            <label>Client (facultatif)<input id="mission-client" maxlength="100" placeholder="Atelier"></label>
+            <label>Dossier du projet (facultatif)
+              <span class="mission-folder">
+                <input id="mission-folder" maxlength="1024" placeholder="Chemin du dossier">
+                <button type="button" id="browse-mission-folder" class="secondary-button">Parcourir</button>
+              </span>
+            </label>
+            <label>Commande Venom (facultatif)
+              <select id="mission-command"><option value="">Aucune commande</option></select>
+            </label>
+          </div>
+          <label>Dépôt GitHub public (facultatif)
+            <input id="mission-github" type="url" maxlength="2048" placeholder="https://github.com/compte/projet">
+          </label>
+          <label>Note de reprise (facultatif)
+            <textarea id="mission-note" rows="4" maxlength="5000" placeholder="Où tu en étais, ce qui bloque ou ce que tu veux faire ensuite"></textarea>
+          </label>
+          <div id="mission-links"></div>
+          <button type="button" id="add-mission-link" class="secondary-button">Ajouter un lien</button>
+          <p id="mission-form-error" class="form-error" role="status"></p>
+          <div class="mission-form-actions">
+            <button type="submit">Enregistrer la mission</button>
+            <button type="button" id="cancel-mission" class="secondary-button">Annuler</button>
+          </div>
+        </form>
+        <div id="missions-list" class="missions-list"></div>
+      </div>
+    </section>
+
+    <section id="launcher" class="view">
+      <header class="page-header">
+        <div><h1>Lanceur rapide</h1><p class="page-description">Tes outils favoris, prêts à être ouverts en un clic.</p></div>
+      </header>
+      <section class="launcher-recent" data-personal-only aria-labelledby="launcher-recent-title">
+        <div class="launcher-recent-heading">
+          <h2 id="launcher-recent-title">Applications récentes</h2>
+          <button type="button" class="secondary-button" id="refresh-recent-apps">Actualiser</button>
+        </div>
+        <p id="recent-apps-status" role="status"></p>
+        <div id="recent-apps" class="action-grid"></div>
+      </section>
+      <div class="action-grid">
+        <button class="quick-action" data-action="openUrl" data-value="https://chatgpt.com"><span><strong>Ouvrir ChatGPT</strong><small>Assistant IA en ligne</small></span><span class="quick-action-arrow">↗</span></button>
+        <button class="quick-action" data-work-only data-action="openUrl" data-value="https://vscode.dev"><span><strong>Ouvrir VS Code Web</strong><small>Éditeur de code</small></span><span class="quick-action-arrow">↗</span></button>
+        <button class="quick-action" data-action="openUrl" data-value="https://www.youtube.com"><span><strong>Ouvrir YouTube</strong><small>Vidéos et musique</small></span><span class="quick-action-arrow">↗</span></button>
+      </div>
+    </section>
+
+    <section id="profiles" class="view">
+      <header class="page-header">
+        <div><h1>Profils</h1><p class="page-description">Regroupe tes actions du quotidien et lance-les ensemble.</p></div>
+      </header>
+      <form id="profile-form" class="profile-form panel">
+        <input id="profile-name" placeholder="Nom du profil" required>
+        <select id="profile-type">
+          <option value="openUrl">Ouvrir une adresse</option>
+          <option value="openPath">Ouvrir un dossier ou fichier</option>
+          <option value="runCommand">Exécuter une commande</option>
+        </select>
+        <input id="profile-value" placeholder="URL, chemin ou commande" required>
+        <button type="submit"><span>+</span> Ajouter l'action</button>
+      </form>
+      <div id="profile-list" class="profile-list"></div>
+    </section>
+
+    <section id="commands" class="view">
+      <header class="page-header">
+        <div><h1>Commandes</h1><p class="page-description">Prépare tes fenêtres et retrouve ton espace de travail instantanément.</p></div>
+      </header>
+      <form id="command-form" class="command-form">
+        <label>Nom de la commande
+          <input id="command-name" placeholder="Ex. Session travail" required>
+        </label>
+        <section class="layout-preview-panel" aria-labelledby="layout-preview-heading">
+          <h2 id="layout-preview-heading">Aperçu des écrans</h2>
+          <div id="layout-preview" class="layout-preview"></div>
+        </section>
+        <div class="window-list-heading">
+          <div><h2>Fenêtres à ouvrir</h2><p>Choisis les applications et leur placement sur chaque écran.</p></div>
+          <button id="add-window" type="button" class="secondary-button"><span>+</span> Ajouter une fenêtre</button>
+        </div>
+        <p id="applications-error" class="form-error" aria-live="polite"></p>
+        <p id="displays-error" class="form-error" aria-live="polite"></p>
+        <div id="command-windows" class="command-windows"></div>
+        <p id="command-edit-error" class="form-error" role="status"></p>
+        <div class="command-form-footer">
+          <span class="form-hint">Les applications doivent être des programmes Windows avec une fenêtre visible.</span>
+          <div class="command-actions"><button id="cancel-edit" type="button" class="secondary-button" hidden>Annuler</button><button id="save-command" type="submit">Enregistrer la commande</button></div>
+        </div>
+      </form>
+      <div id="commands-list" class="commands-list"></div>
+    </section>
+
+    <section id="settings" class="view">
+      <header class="page-header">
+        <div><h1>Réglages</h1><p class="page-description">Configure ton modèle, tes instructions et la connexion Gmail.</p></div>
+      </header>
+      <form id="settings-form" class="settings-form">
+        <label>URL compatible OpenAI / Ollama
+          <input id="providerUrl" required>
+        </label>
+        <label>Modèle
+          <input id="model" required>
+        </label>
+        <label>Clé API
+          <input id="apiKey" type="password" placeholder="Optionnelle">
+        </label>
+        <label>Instructions système
+          <textarea id="systemPrompt" rows="5"></textarea>
+        </label>
+        <div><label class="history-setting"><span><input id="chat-history" type="checkbox"> Conserver le chat sur cet appareil</span></label>
+          <p class="form-hint">Les historiques Bureau et Travail sont séparés. Les échanges qui utilisent Gmail restent dans la session en cours.</p><button id="clear-history" type="button" class="secondary-button">Effacer la conversation du mode actuel</button></div>
+        <div class="gmail-settings" data-work-only>
+          <h2>Gmail en lecture seule</h2>
+          <p>La connexion utilise OAuth Google. L'IA locale peut rechercher et résumer tes messages, sans les envoyer ni les supprimer.</p>
+          <label>Identifiant client OAuth Gmail
+            <input id="gmailClientId" autocomplete="off" placeholder="...apps.googleusercontent.com">
+          </label>
+          <label>Secret client OAuth Gmail
+            <input id="gmailClientSecret" type="password" autocomplete="new-password" placeholder="Secret fourni par Google">
+          </label>
+          <p>Le secret est chiffré localement et le champ est vidé après la tentative de connexion.</p>
+          <div class="gmail-actions">
+            <button id="gmail-connect" type="button">Connecter Gmail</button>
+            <button id="gmail-disconnect" type="button" class="secondary-button">Déconnecter</button>
+          </div>
+          <p id="gmail-status" class="form-hint" role="status" aria-live="polite"></p>
+        </div>
+        <button type="submit">Enregistrer</button>
+      </form>
+    </section>
+  </main>
+
+  <dialog id="quick-search" class="quick-search" aria-labelledby="quick-search-title">
+    <div class="quick-search-header">
+      <h2 id="quick-search-title">Rechercher dans Venom</h2>
+      <button type="button" class="secondary-button" id="close-quick-search" aria-label="Fermer la recherche">×</button>
+    </div>
+    <input id="quick-search-input" type="search" role="combobox" aria-controls="quick-search-results" aria-expanded="true"
+      aria-autocomplete="list" aria-label="Chercher un écran, une mission, une commande ou un créneau" placeholder="Mission, créneau, commande…">
+    <div id="quick-search-results" role="listbox" aria-label="Résultats de la recherche"></div>
+    <p id="quick-search-status" class="form-hint" role="status"></p>
+    <p class="quick-search-hint"><kbd>↑</kbd> <kbd>↓</kbd> Choisir <kbd>Entrée</kbd> Ouvrir</p>
+  </dialog>
+
+  <script src="./orb.bundle.js"></script>
+  <script src="./app.js"></script>
+  <script src="./voice-session.js"></script>
+  <script src="./missions.js"></script>
+  <script src="./planning.js"></script>
+  <script src="./quick-search.js"></script>
+</body>
+</html>

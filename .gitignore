@@ -1,0 +1,7 @@
+node_modules/
+dist/
+src/renderer/orb.bundle.js
+.env
+*.log
+.voice/
+/Essais voix Venom/

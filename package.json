@@ -1,0 +1,21 @@
+{
+  "name": "copilot-workspace",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Application Electron locale pour discuter avec une IA et lancer des automatisations.",
+  "main": "src/main.js",
+  "scripts": {
+    "build:renderer": "esbuild src/renderer/orb.js --bundle --format=iife --platform=browser --target=chrome120 --minify --outfile=src/renderer/orb.bundle.js",
+    "prestart": "npm run build:renderer",
+    "start": "electron .",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "babylonjs": "^9.38.1",
+    "electron": "^39.2.7",
+    "three": "^0.187.0"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2"
+  }
+}
