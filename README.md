@@ -1,5 +1,14 @@
 # Venom
 
+## Travail restant
+
+1. **Fiabiliser la dictée sur le vrai micro.** Rejouer « Faisons le point », « Venom, debout » et « Ouvre la mission ». Vérifier le texte transcrit, puis l’action déclenchée. Tester aussi avec une courte pause et un bruit de fond.
+2. **Tester la bascule Bureau → Travail de bout en bout.** Vérifier l’activation du micro, la transition de l’orb, l’ouverture du morceau Spotify et le briefing Majordome. Contrôler que le nombre de nouveaux mails sur sept heures est annoncé correctement avec Gmail connecté.
+3. **Vérifier les actions Windows en situation réelle.** Tester le morceau suivant et la pause avec Spotify en cours de lecture, l’ouverture d’une appli récente et le lancement d’une mission liée au planning du jour.
+4. **Rendre les demandes vocales plus souples.** Couvrir davantage de formulations de recherche, d’ajout et de déplacement de créneau. Si plusieurs entrées correspondent, demander laquelle.
+5. **Ajouter une confirmation avant les actions sensibles si elles sont intégrées au chat.** Présenter l’entrée à supprimer ou le brouillon et son destinataire, puis attendre un accord explicite. Gmail fonctionne actuellement en lecture seule.
+6. **Documenter l’installation sur un autre PC.** Préciser comment installer Whisper, Piper et Supertonic. Le dossier local `.voice` est exclu du dépôt.
+
 Application Electron locale pour :
 
 - discuter avec une API compatible OpenAI ou Ollama ;
