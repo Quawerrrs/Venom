@@ -402,6 +402,19 @@ test("launches a named mission without contacting the language model", async () 
   }), /Dossier du projet ouvert/);
 });
 
+test("recognizes the dictated briefing phrase in both workspaces", async () => {
+  let mode = "travail";
+  const handler = createChatHandler({
+    getSettings: () => ({ mode, providerUrl: "http://localhost:11434" }),
+    getWorkBriefing: async () => ({ mailCount: 3 }),
+    postJson: () => assert.fail("A briefing request should be handled locally")
+  });
+  const payload = { voice: true, messages: [{ role: "user", content: "fait moi le point" }] };
+  assert.match(await handler(null, payload), /3 nouveau/);
+  mode = "bureau";
+  assert.match(await handler(null, payload), /Passe en mode Travail/);
+});
+
 test("routes Spotify requests straight to media controls without consulting Gmail", async () => {
   const handler = createChatHandler({
     controlMedia: async (action) => {

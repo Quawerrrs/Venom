@@ -4,6 +4,8 @@
 
 ### Priorités de reprise
 
+À reprendre tout à l’heure. Les corrections du briefing et du récap court sont prêtes à tester dans Venom.
+
 - **Régler le micro** pour améliorer la dictée et éviter de couper le début des phrases.
 - **Mettre en place les commandes personnelles** pour les actions et les applis du quotidien.
 - **Créer un installateur Windows** avec un raccourci sur le Bureau et le lancement automatique de Venom à l’ouverture de la session Windows.
