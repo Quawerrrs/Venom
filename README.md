@@ -2,6 +2,14 @@
 
 ## Travail restant
 
+### Priorités de reprise
+
+- **Régler le micro** pour améliorer la dictée et éviter de couper le début des phrases.
+- **Mettre en place les commandes personnelles** pour les actions et les applis du quotidien.
+- **Créer un installateur Windows** avec un raccourci sur le Bureau et le lancement automatique de Venom à l’ouverture de la session Windows.
+
+### Autres tâches à reprendre
+
 1. **Fiabiliser la dictée sur le vrai micro.** Rejouer « Faisons le point », « Venom, debout » et « Ouvre la mission ». Vérifier le texte transcrit, puis l’action déclenchée. Tester aussi avec une courte pause et un bruit de fond.
 2. **Tester la bascule Bureau → Travail de bout en bout.** Vérifier l’activation du micro, la transition de l’orb, l’ouverture du morceau Spotify et le briefing Majordome. Contrôler que le nombre de nouveaux mails sur sept heures est annoncé correctement avec Gmail connecté.
 3. **Vérifier les actions Windows en situation réelle.** Tester le morceau suivant et la pause avec Spotify en cours de lecture, l’ouverture d’une appli récente et le lancement d’une mission liée au planning du jour.
